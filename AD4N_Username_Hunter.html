@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
+<title>AD4N Username Hunter</title>
+<style>
+:root{color-scheme:dark;--bg:#070b16;--panel:#10182b;--line:#233454;--blue:#3985ff;--cyan:#62d8ff;--muted:#91a3c2;--white:#f4f7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#142b54 0,transparent 35%),var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{width:min(720px,100%);margin:auto;padding:26px 17px 50px}.brand{display:flex;align-items:center;gap:12px;margin:8px 0 24px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#246bff,#59d7ff);display:grid;place-items:center;font-weight:900;color:#061126;letter-spacing:-1px;box-shadow:0 8px 28px #247bff55}.brand h1{font-size:20px;margin:0;letter-spacing:1.5px}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px;letter-spacing:2px}
+.hero{margin-bottom:18px}.hero h2{font-size:27px;margin:0 0 7px}.hero p{color:var(--muted);margin:0;font-size:14px;line-height:1.7}
+.panel{background:linear-gradient(145deg,#121d34,#0c1324);border:1px solid var(--line);border-radius:20px;padding:17px;margin:14px 0;box-shadow:0 12px 35px #0003}.label{font-size:13px;color:#b9c9e5;margin:0 0 10px;display:block}
+.segment{display:flex;gap:8px}.segment button{flex:1}.btn,select,input{font:inherit;border-radius:12px;border:1px solid var(--line);background:#0a1223;color:var(--white);padding:12px}.btn{cursor:pointer;font-weight:700}.btn.active,.primary{background:linear-gradient(120deg,#246bff,#287fe9);border-color:transparent;color:white}.btn:active{transform:scale(.98)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;outline:none}input:focus,select:focus{border-color:var(--blue)}
+.actions{display:flex;gap:9px;margin-top:14px}.actions .btn{flex:1}.results-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.results-head h3{margin:0;font-size:16px}.count{font-size:12px;color:var(--cyan)}
+.list{display:grid;gap:8px;margin-top:13px}.item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#091225;border:1px solid #1c2c4a;border-radius:12px;padding:10px 12px;direction:ltr}.username{font-weight:750;letter-spacing:.5px}.item-actions{display:flex;gap:6px}.small{font-size:12px;padding:8px 10px;border-radius:9px}.status{font-size:11px;color:var(--muted);margin-top:4px}.empty{text-align:center;color:var(--muted);padding:24px 8px;font-size:13px}.note{font-size:12px;line-height:1.7;color:var(--muted);margin:12px 2px 0}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#eaf3ff;color:#081326;padding:10px 16px;border-radius:30px;font-weight:700;font-size:13px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}
+@media(max-width:420px){main{padding:20px 13px 40px}.hero h2{font-size:24px}.panel{padding:14px}.actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<main>
+  <header class="brand"><div class="logo">A4</div><div><h1>AD4N USERNAME HUNTER</h1><p>GENERATE • FILTER • CHECK</p></div></header>
+  <section class="hero"><h2>اصطاد اليوزر اللي يميّزك.</h2><p>ولّد اقتراحات ثلاثية ورباعية، انسخها، وافتح صفحة إنستغرام للتحقق اليدوي.</p></section>
+  <section class="panel">
+    <span class="label">طول اليوزر</span>
+    <div class="segment"><button class="btn active" data-len="3">ثلاثي · 3</button><button class="btn" data-len="4">رباعي · 4</button></div>
+    <div class="grid" style="margin-top:15px">
+      <div class="field"><label for="charset">نوع الأحرف</label><select id="charset"><option value="letters">حروف فقط</option><option value="mixed" selected>حروف + أرقام</option><option value="digits">أرقام فقط</option></select></div>
+      <div class="field"><label for="amount">عدد الاقتراحات</label><select id="amount"><option>10</option><option selected>25</option><option>50</option><option>100</option></select></div>
+    </div>
+    <div class="field" style="margin-top:13px"><label for="start">يبدأ بـ (اختياري)</label><input id="start" maxlength="3" placeholder="مثال: ad"></div>
+    <div class="actions"><button class="btn primary" id="generate">⚡ توليد اليوزرات</button><button class="btn" id="clear">مسح</button></div>
+  </section>
+  <section class="panel">
+    <div class="results-head"><h3>النتائج</h3><span class="count" id="count">0 username</span></div>
+    <div class="list" id="list"><div class="empty">اضغط على «توليد اليوزرات» للبدء.</div></div>
+    <div class="actions"><button class="btn" id="copyAll">نسخ الكل</button><button class="btn" id="save">حفظ TXT</button></div>
+    <p class="note">ملاحظة: الأداة لا تدّعي معرفة التوفر تلقائياً. زر «تحقق» يفتح صفحة اليوزر في إنستغرام؛ ظهور الصفحة أو رسالة عدم العثور لا يضمن وحده إمكانية حجز الاسم. التأكيد النهائي يكون من داخل إعدادات تغيير اسم المستخدم في إنستغرام.</p>
+  </section>
+</main>
+<div class="toast" id="toast">تم النسخ</div>
+<script>
+let length=3, results=[];
+const $=id=>document.getElementById(id);
+document.querySelectorAll('[data-len]').forEach(b=>b.addEventListener('click',()=>{length=+b.dataset.len;document.querySelectorAll('[data-len]').forEach(x=>x.classList.toggle('active',x===b));$('start').maxLength=length;}));
+function pool(){let t=$('charset').value;return t==='letters'?'abcdefghijklmnopqrstuvwxyz':t==='digits'?'0123456789':'abcdefghijklmnopqrstuvwxyz0123456789'}
+function valid(s){return /^[a-z0-9._]+$/.test(s)&&s.length>=1&&s.length<=30&&!s.startsWith('.')&&!s.endsWith('.')&&!s.includes('..')}
+function generate(){
+ const chars=pool(),prefix=$('start').value.toLowerCase().replace(/[^a-z0-9._]/g,'').slice(0,length);
+ if(prefix.length>=length){toast('البادئة لازم تكون أقصر من طول اليوزر');return}
+ const target=+$('amount').value, set=new Set(), max=target*100;
+ for(let i=0;i<max&&set.size<target;i++){let s=prefix;while(s.length<length)s+=chars[Math.floor(Math.random()*chars.length)];if(valid(s))set.add(s)}
+ results=[...set];render();
+}
+function render(){
+ $('count').textContent=results.length+' username';
+ $('list').innerHTML='';
+ if(!results.length){$('list').innerHTML='<div class="empty">ما فماش نتائج. جرّب إعدادات أخرى.</div>';return}
+ results.forEach(u=>{let row=document.createElement('div');row.className='item';
+ let left=document.createElement('div');let name=document.createElement('div');name.className='username';name.textContent='@'+u;let status=document.createElement('div');status.className='status';status.textContent='يلزم التثبت يدوياً';left.append(name,status);
+ let acts=document.createElement('div');acts.className='item-actions';
+ let cp=document.createElement('button');cp.className='btn small';cp.textContent='نسخ';cp.onclick=()=>copy(u);
+ let check=document.createElement('button');check.className='btn small primary';check.textContent='تحقق';check.onclick=()=>window.open('https://www.instagram.com/'+encodeURIComponent(u)+'/','_blank','noopener');
+ acts.append(cp,check);row.append(left,acts);$('list').append(row);
+ });
+}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1500)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('تم النسخ')}catch(e){toast('النسخ غير متاح في هذا المتصفح')}}
+$('generate').onclick=generate;$('clear').onclick=()=>{results=[];render();$('count').textContent='0 username'};
+$('copyAll').onclick=()=>results.length?copy(results.map(x=>'@'+x).join('\n')):toast('ما فماش نتائج');
+$('save').onclick=()=>{if(!results.length){toast('ما فماش نتائج');return}let blob=new Blob([results.map(x=>'@'+x).join('\n')],{type:'text/plain;charset=utf-8'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='AD4N-usernames.txt';a.click();URL.revokeObjectURL(a.href)};
+</script>
+</body></html>
